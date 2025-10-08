@@ -1,21 +1,12 @@
-
 import { describe, expect, it } from "vitest";
 
 const accounts = simnet.getAccounts();
 const address1 = accounts.get("wallet_1")!;
 
-/*
-  The test below is an example. To learn more, read the testing documentation here:
-  https://docs.hiro.so/stacks/clarinet-js-sdk
-*/
-
-describe("example tests", () => {
-  it("ensures simnet is well initialised", () => {
-    expect(simnet.blockHeight).toBeDefined();
+describe("renewable energy trading", () => {
+  it("allows energy trading flow", () => {
+    simnet.callPublicFn("renewable-energy", "add-energy", [Cl.uint(100), Cl.stringAscii("solar")], address1);
+    const listing = simnet.callPublicFn("renewable-energy", "create-listing", [Cl.uint(50), Cl.uint(1000), Cl.stringAscii("solar")], address1);
+    expect(listing.result).toBeOk(Cl.uint(1));
   });
-
-  // it("shows an example", () => {
-  //   const { result } = simnet.callReadOnlyFn("counter", "get-counter", [], address1);
-  //   expect(result).toBeUint(0);
-  // });
 });
